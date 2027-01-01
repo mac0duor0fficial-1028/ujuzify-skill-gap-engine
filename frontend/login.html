@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-font="sans" data-size="standard">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recruiter Access — Ujuzify</title>
+    <meta
+      name="description"
+      content="Sign in to the Ujuzify Recruiter Talent-Intelligence Portal for Kenya's Software & Data recruitment market."
+    />
+    <script>
+      (function () {
+        try {
+          var p = JSON.parse(localStorage.getItem("ujuzify_prefs") || "{}");
+          var r = document.documentElement;
+          var themePref = p.theme === "dark" || p.theme === "light" || p.theme === "system" ? p.theme : "light";
+          var resolved = themePref === "system"
+            ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+            : themePref;
+          r.dataset.themePref = themePref;
+          r.dataset.theme = resolved;
+          if (p.font === "sans" || p.font === "mono" || p.font === "serif") r.dataset.font = p.font;
+          if (p.size === "compact" || p.size === "standard" || p.size === "comfortable") r.dataset.size = p.size;
+          if (p.motion === "reduced") r.dataset.motion = "reduced";
+          if (p.grid === "off") r.dataset.grid = "off";
+          if (p.contrast === "high") r.dataset.contrast = "high";
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+  <body>
+    <header class="top-strip">
+      <div class="top-strip-inner top-strip-inner--auth">
+        <a href="/recruiter_dashboard.html" class="nav-link nav-link--quiet nav-link--back-left">
+          Graduate Self-Check &#8599;
+        </a>
+
+        <nav class="top-nav-center" aria-label="Recruiter Access Navigation">
+          <button type="button" id="openSignInBtn" class="nav-link">Sign In</button>
+          <span class="nav-sep" aria-hidden="true">·</span>
+          <button type="button" id="openSignUpBtn" class="nav-link">Create Account</button>
+        </nav>
+
+        <div class="top-nav-right">
+          <div class="settings-anchor">
+            <button
+              type="button"
+              id="settingsToggleBtn"
+              class="icon-btn"
+              aria-label="Open settings"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-controls="appearancePopover"
+            >
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="auth-main">
+      <div class="auth-shell">
+        <section class="auth-editorial" aria-labelledby="portalTitle">
+          <div class="auth-logo-wrap">
+            <div class="logo-lockup" role="img" aria-label="Ujuzify logo">
+              <svg
+                class="logo-emblem-svg"
+                viewBox="0 0 116 96"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  class="brand-emblem-main"
+                  d="M12 27L34 40V64C34 73.5 40.5 77 48.5 72.5L69 60.5V82.5C54.5 91 36 93 24 85C16 79.5 12 70.5 12 58.5V27Z"
+                />
+                <path d="M42 42L69 26.5V51.5L42 67V42Z" fill="#78BCC4" />
+                <path d="M76 22.5L103 7V31L76 46.5V22.5Z" fill="#F7444E" />
+                <path
+                  class="brand-emblem-main"
+                  d="M76 54L103 38.5V62.5C103 73.5 93 82.5 76 88.5V54Z"
+                />
+              </svg>
+              <span class="logo-wordmark" aria-hidden="true">Ujuz<span class="logo-i">ı<span class="logo-i-dot"></span></span>fy</span>
+            </div>
+          </div>
+
+          <h1 id="portalTitle" class="auth-hero-title">
+            Kenya's software and data talent workspace
+          </h1>
+          <p class="auth-hero-sub">
+            Screen anonymized computing graduates, isolate near-fit talent, and calibrate hiring against live local ICT requisitions.
+          </p>
+
+          <div class="auth-hero-actions">
+            <button type="button" id="demoAccessBtn" class="btn btn-primary">
+              Enter Demo Workspace
+            </button>
+            <button type="button" id="heroSignInBtn" class="btn btn-outline">
+              Sign in with email
+            </button>
+          </div>
+
+          <p class="auth-capabilities">
+            <span>Anonymized screening</span>
+            <span class="auth-cap-sep" aria-hidden="true">·</span>
+            <span>Near-fit discovery</span>
+            <span class="auth-cap-sep" aria-hidden="true">·</span>
+            <span>Skill-shortage index</span>
+          </p>
+        </section>
+
+        <figure class="auth-illustration-wrap">
+          <img
+            src="/static/assets/image_badd44fc_697c1ea0.jpg"
+            alt="Illustration of a recruiter reviewing anonymized candidate profiles on a laptop"
+            class="auth-illustration auth-illustration--light"
+            referrerpolicy="no-referrer"
+          />
+          <img
+            src="/static/assets/image_82906ec8_57e8b4e9.jpg"
+            alt="Illustration of a recruiter reviewing anonymized candidate profiles on a laptop"
+            class="auth-illustration auth-illustration--dark"
+            referrerpolicy="no-referrer"
+          />
+        </figure>
+      </div>
+    </main>
+
+    <!-- Focused Auth Dialog (Triggered by top-bar Sign In / Create Account or Hero button) -->
+    <div id="authBackdrop" class="auth-backdrop hidden" aria-hidden="true"></div>
+    <div id="authModal" class="auth-modal hidden" role="dialog" aria-modal="true" aria-labelledby="authHeading">
+      <div class="auth-modal-head">
+        <div>
+          <h2 id="authHeading" class="auth-title">Sign in</h2>
+          <p id="authSub" class="auth-sub">Access your organization's talent workspace.</p>
+        </div>
+        <button type="button" id="authCloseBtn" class="popover-close" aria-label="Close authentication dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="auth-underline-tabs" role="tablist" aria-label="Account access mode">
+        <button
+          type="button"
+          id="tabSignIn"
+          class="auth-underline-tab is-active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panelSignIn"
+        >
+          Sign In
+        </button>
+        <button
+          type="button"
+          id="tabSignUp"
+          class="auth-underline-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panelSignUp"
+        >
+          Create Account
+        </button>
+      </div>
+
+      <div class="auth-modal-body">
+        <!-- Sign In Panel -->
+        <div id="panelSignIn" role="tabpanel" aria-labelledby="tabSignIn">
+          <form id="loginForm" class="auth-form" novalidate>
+            <div>
+              <label for="username" class="field-label">Work email or username</label>
+              <input
+                id="username"
+                name="username"
+                type="text"
+                class="input-control"
+                autocomplete="username"
+                placeholder="recruiter@kenya-ict.co.ke"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="password" class="field-label">Password</label>
+              <div class="password-field">
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  class="input-control"
+                  autocomplete="current-password"
+                  placeholder="Enter password"
+                  required
+                />
+                <button
+                  type="button"
+                  id="togglePasswordBtn"
+                  class="password-toggle"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <svg id="eyeOpen" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <svg id="eyeClosed" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                    <line x1="1" y1="1" x2="23" y2="23" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="loginStatus" class="status-inline auth-status hidden" role="alert" aria-live="polite"></div>
+
+            <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block">
+              <span id="loginBtnLabel">Sign In</span>
+            </button>
+          </form>
+
+          <p class="auth-modal-hint">
+            Evaluating without an account?
+            <button type="button" id="modalDemoBtn" class="auth-inline-action">Open demo workspace</button>
+          </p>
+        </div>
+
+        <!-- Create Account Panel -->
+        <div id="panelSignUp" class="hidden" role="tabpanel" aria-labelledby="tabSignUp">
+          <form id="signupForm" class="auth-form" novalidate>
+            <div class="auth-row">
+              <div>
+                <label for="signupName" class="field-label">Full name</label>
+                <input
+                  id="signupName"
+                  name="full_name"
+                  type="text"
+                  class="input-control"
+                  autocomplete="name"
+                  placeholder="Wanjiku Kamau"
+                  required
+                />
+              </div>
+              <div>
+                <label for="signupOrg" class="field-label">Organization</label>
+                <input
+                  id="signupOrg"
+                  name="organization"
+                  type="text"
+                  class="input-control"
+                  autocomplete="organization"
+                  placeholder="Savannah Tech Ltd"
+                  required
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="signupEmail" class="field-label">Work email</label>
+              <input
+                id="signupEmail"
+                name="email"
+                type="email"
+                class="input-control"
+                autocomplete="email"
+                placeholder="recruiter@kenya-ict.co.ke"
+                required
+              />
+            </div>
+
+            <div>
+              <div class="field-label-row">
+                <label for="signupPassword" class="field-label">Password</label>
+                <span class="field-hint">Min. 8 chars</span>
+              </div>
+              <div class="password-field">
+                <input
+                  id="signupPassword"
+                  name="password"
+                  type="password"
+                  class="input-control"
+                  autocomplete="new-password"
+                  placeholder="Create a password"
+                  minlength="8"
+                  required
+                />
+                <button
+                  type="button"
+                  id="toggleSignupPwdBtn"
+                  class="password-toggle"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <svg id="signupEyeOpen" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <svg id="signupEyeClosed" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                    <line x1="1" y1="1" x2="23" y2="23" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label for="signupConfirm" class="field-label">Confirm password</label>
+              <input
+                id="signupConfirm"
+                name="confirm_password"
+                type="password"
+                class="input-control"
+                autocomplete="new-password"
+                placeholder="Repeat password"
+                minlength="8"
+                required
+              />
+            </div>
+
+            <div id="signupStatus" class="status-inline auth-status hidden" role="alert" aria-live="polite"></div>
+
+            <button type="submit" id="signupSubmitBtn" class="btn btn-primary btn-block">
+              <span id="signupBtnLabel">Create Account</span>
+            </button>
+          </form>
+
+          <p class="auth-modal-hint">
+            Evaluating without an account?
+            <button type="button" id="signupDemoBtn" class="auth-inline-action">Open demo workspace</button>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="settingsBackdrop" class="settings-backdrop hidden" aria-hidden="true"></div>
+    <div id="appearancePopover" class="settings-popover hidden" role="dialog" aria-modal="true" aria-labelledby="settingsDialogTitle">
+      <div class="popover-head">
+        <div class="popover-head-text">
+          <span id="settingsDialogTitle" class="popover-title">Settings</span>
+          <span class="popover-subtitle">Appearance &amp; reading preferences</span>
+        </div>
+        <button type="button" id="settingsCloseBtn" class="popover-close" aria-label="Close settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="popover-body">
+        <div class="popover-section">
+          <span class="popover-section-label">Appearance</span>
+
+          <div class="pref-group">
+            <span class="pref-label">Color Theme</span>
+            <div class="pref-options pref-options--3" role="group" aria-label="Color Theme">
+              <button type="button" class="pref-btn" data-pref-key="theme" data-pref-value="system">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+                <span>System</span>
+              </button>
+              <button type="button" class="pref-btn" data-pref-key="theme" data-pref-value="light">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <line x1="12" y1="2" x2="12" y2="5" />
+                  <line x1="12" y1="19" x2="12" y2="22" />
+                  <line x1="4.93" y1="4.93" x2="7.05" y2="7.05" />
+                  <line x1="16.95" y1="16.95" x2="19.07" y2="19.07" />
+                  <line x1="2" y1="12" x2="5" y2="12" />
+                  <line x1="19" y1="12" x2="22" y2="12" />
+                  <line x1="4.93" y1="19.07" x2="7.05" y2="16.95" />
+                  <line x1="16.95" y1="7.05" x2="19.07" y2="4.93" />
+                </svg>
+                <span>Light</span>
+              </button>
+              <button type="button" class="pref-btn" data-pref-key="theme" data-pref-value="dark">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+                <span>Dark</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pref-group">
+            <span class="pref-label">Typography</span>
+            <div class="pref-options pref-options--3" role="group" aria-label="Typography Style">
+              <button type="button" class="pref-btn" data-pref-key="font" data-pref-value="sans">
+                <span class="pref-specimen pref-specimen--sans" aria-hidden="true">Aa</span>
+                <span>Sans</span>
+              </button>
+              <button type="button" class="pref-btn" data-pref-key="font" data-pref-value="mono">
+                <span class="pref-specimen pref-specimen--mono" aria-hidden="true">Aa</span>
+                <span>Mono</span>
+              </button>
+              <button type="button" class="pref-btn" data-pref-key="font" data-pref-value="serif">
+                <span class="pref-specimen pref-specimen--serif" aria-hidden="true">Aa</span>
+                <span>Serif</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pref-group">
+            <span class="pref-label">Text Size</span>
+            <div class="pref-options pref-options--3" role="group" aria-label="Text Size">
+              <button type="button" class="pref-btn" data-pref-key="size" data-pref-value="compact">
+                <span>Compact</span>
+                <span class="pref-btn-hint">14px</span>
+              </button>
+              <button type="button" class="pref-btn" data-pref-key="size" data-pref-value="standard">
+                <span>Standard</span>
+                <span class="pref-btn-hint">15.5px</span>
+              </button>
+              <button type="button" class="pref-btn" data-pref-key="size" data-pref-value="comfortable">
+                <span>Large</span>
+                <span class="pref-btn-hint">17px</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="popover-section">
+          <span class="popover-section-label">Display &amp; Accessibility</span>
+          <div class="pref-switch-list">
+            <button
+              type="button"
+              class="pref-switch-row"
+              role="switch"
+              aria-checked="true"
+              data-pref-switch="motion"
+              data-on-value="on"
+              data-off-value="reduced"
+            >
+              <span class="pref-switch-copy">
+                <span class="pref-switch-title">Motion &amp; parallax</span>
+                <span class="pref-switch-desc">Gentle illustration float and pointer tilt</span>
+              </span>
+              <span class="pref-switch-track" aria-hidden="true">
+                <span class="pref-switch-thumb"></span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="pref-switch-row"
+              role="switch"
+              aria-checked="true"
+              data-pref-switch="grid"
+              data-on-value="on"
+              data-off-value="off"
+            >
+              <span class="pref-switch-copy">
+                <span class="pref-switch-title">Background texture</span>
+                <span class="pref-switch-desc">Architectural mosaic grid on entry pages</span>
+              </span>
+              <span class="pref-switch-track" aria-hidden="true">
+                <span class="pref-switch-thumb"></span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="pref-switch-row"
+              role="switch"
+              aria-checked="false"
+              data-pref-switch="contrast"
+              data-on-value="high"
+              data-off-value="standard"
+            >
+              <span class="pref-switch-copy">
+                <span class="pref-switch-title">High contrast</span>
+                <span class="pref-switch-desc">Sharper borders and darker muted labels</span>
+              </span>
+              <span class="pref-switch-track" aria-hidden="true">
+                <span class="pref-switch-thumb"></span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="popover-foot">
+        <span class="popover-foot-note">Saved on this device</span>
+        <button type="button" id="resetPrefsBtn" class="popover-reset">Reset defaults</button>
+      </div>
+    </div>
+
+    <script src="/static/js/settings.js"></script>
+    <script>
+      (function () {
+        "use strict";
+
+        /* ---------- Shared Helpers ---------- */
+        function wirePasswordToggle(btnId, inputId, openId, closedId) {
+          const btn = document.getElementById(btnId);
+          const input = document.getElementById(inputId);
+          const openIcon = document.getElementById(openId);
+          const closedIcon = document.getElementById(closedId);
+
+          btn.addEventListener("click", function () {
+            const reveal = input.type === "password";
+            input.type = reveal ? "text" : "password";
+            btn.setAttribute("aria-pressed", String(reveal));
+            btn.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
+            openIcon.classList.toggle("hidden", reveal);
+            closedIcon.classList.toggle("hidden", !reveal);
+          });
+        }
+
+        function setStatus(el, msg, cls) {
+          el.textContent = msg;
+          el.className = "status-inline auth-status" + (cls ? " " + cls : "");
+          el.classList.remove("hidden");
+        }
+
+        function setBusy(btn, labelEl, busy, idleText, busyText) {
+          btn.disabled = busy;
+          if (busy) {
+            labelEl.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>' + busyText + "</span>";
+            labelEl.style.display = "inline-flex";
+            labelEl.style.alignItems = "center";
+            labelEl.style.gap = "8px";
+          } else {
+            labelEl.textContent = idleText;
+            labelEl.removeAttribute("style");
+          }
+        }
+
+        function enterDemoMode() {
+          localStorage.setItem("ujuzify_token", "ujuzify_demo_" + Date.now());
+          localStorage.setItem("ujuzify_demo_mode", "true");
+          window.location.href = "/";
+        }
+
+        function clearInvalid(form) {
+          form.querySelectorAll("[aria-invalid]").forEach(function (el) {
+            el.removeAttribute("aria-invalid");
+          });
+        }
+
+        /* ---------- Auth Modal Controller ---------- */
+        const authModal = document.getElementById("authModal");
+        const authBackdrop = document.getElementById("authBackdrop");
+        const authCloseBtn = document.getElementById("authCloseBtn");
+        const openSignInBtn = document.getElementById("openSignInBtn");
+        const openSignUpBtn = document.getElementById("openSignUpBtn");
+        const heroSignInBtn = document.getElementById("heroSignInBtn");
+        const tabSignIn = document.getElementById("tabSignIn");
+        const tabSignUp = document.getElementById("tabSignUp");
+        const panelSignIn = document.getElementById("panelSignIn");
+        const panelSignUp = document.getElementById("panelSignUp");
+        const authHeading = document.getElementById("authHeading");
+        const authSub = document.getElementById("authSub");
+
+        let activeMode = "signin";
+        let lastTriggerEl = null;
+
+        function setMode(mode, focusFirst) {
+          activeMode = mode === "signup" ? "signup" : "signin";
+          const isSignUp = activeMode === "signup";
+
+          tabSignIn.classList.toggle("is-active", !isSignUp);
+          tabSignIn.setAttribute("aria-selected", String(!isSignUp));
+          tabSignUp.classList.toggle("is-active", isSignUp);
+          tabSignUp.setAttribute("aria-selected", String(isSignUp));
+
+          panelSignIn.classList.toggle("hidden", isSignUp);
+          panelSignUp.classList.toggle("hidden", !isSignUp);
+
+          if (isSignUp) {
+            authHeading.textContent = "Create account";
+            authSub.textContent = "Register your organization for recruiter access.";
+            if (focusFirst) document.getElementById("signupName").focus();
+          } else {
+            authHeading.textContent = "Sign in";
+            authSub.textContent = "Access your organization's talent workspace.";
+            if (focusFirst) document.getElementById("username").focus();
+          }
+        }
+
+        function openAuthModal(mode, triggerEl) {
+          lastTriggerEl = triggerEl || null;
+          setMode(mode, false);
+          authBackdrop.classList.remove("hidden");
+          authBackdrop.setAttribute("aria-hidden", "false");
+          authModal.classList.remove("hidden");
+          document.body.classList.add("auth-modal-open");
+          openSignInBtn.classList.toggle("is-active", activeMode === "signin");
+          openSignUpBtn.classList.toggle("is-active", activeMode === "signup");
+          setTimeout(function () {
+            const first = document.getElementById(activeMode === "signup" ? "signupName" : "username");
+            if (first) first.focus();
+          }, 40);
+        }
+
+        function closeAuthModal(restoreFocus) {
+          if (authModal.classList.contains("hidden")) return;
+          authModal.classList.add("hidden");
+          authBackdrop.classList.add("hidden");
+          authBackdrop.setAttribute("aria-hidden", "true");
+          document.body.classList.remove("auth-modal-open");
+          openSignInBtn.classList.remove("is-active");
+          openSignUpBtn.classList.remove("is-active");
+          if (restoreFocus && lastTriggerEl) lastTriggerEl.focus();
+        }
+
+        openSignInBtn.addEventListener("click", function () { openAuthModal("signin", openSignInBtn); });
+        openSignUpBtn.addEventListener("click", function () { openAuthModal("signup", openSignUpBtn); });
+        heroSignInBtn.addEventListener("click", function () { openAuthModal("signin", heroSignInBtn); });
+        authCloseBtn.addEventListener("click", function () { closeAuthModal(true); });
+        authBackdrop.addEventListener("click", function () { closeAuthModal(true); });
+
+        tabSignIn.addEventListener("click", function () {
+          setMode("signin", true);
+          openSignInBtn.classList.add("is-active");
+          openSignUpBtn.classList.remove("is-active");
+        });
+        tabSignUp.addEventListener("click", function () {
+          setMode("signup", true);
+          openSignUpBtn.classList.add("is-active");
+          openSignInBtn.classList.remove("is-active");
+        });
+
+        [tabSignIn, tabSignUp].forEach(function (tab) {
+          tab.addEventListener("keydown", function (event) {
+            if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+              event.preventDefault();
+              const next = activeMode === "signin" ? "signup" : "signin";
+              setMode(next, false);
+              (next === "signup" ? tabSignUp : tabSignIn).focus();
+            }
+          });
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && !authModal.classList.contains("hidden")) {
+            closeAuthModal(true);
+          }
+        });
+
+        const params = new URLSearchParams(window.location.search);
+        if (window.location.hash === "#signup" || params.get("mode") === "signup") {
+          openAuthModal("signup", openSignUpBtn);
+        } else if (window.location.hash === "#signin" || params.get("mode") === "signin") {
+          openAuthModal("signin", openSignInBtn);
+        }
+
+        wirePasswordToggle("togglePasswordBtn", "password", "eyeOpen", "eyeClosed");
+        wirePasswordToggle("toggleSignupPwdBtn", "signupPassword", "signupEyeOpen", "signupEyeClosed");
+
+        document.getElementById("demoAccessBtn").addEventListener("click", enterDemoMode);
+        document.getElementById("modalDemoBtn").addEventListener("click", enterDemoMode);
+        document.getElementById("signupDemoBtn").addEventListener("click", enterDemoMode);
+
+        /* ---------- Login Controller ---------- */
+        const loginForm = document.getElementById("loginForm");
+        const usernameInput = document.getElementById("username");
+        const passwordInput = document.getElementById("password");
+        const loginStatus = document.getElementById("loginStatus");
+        const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+        const loginBtnLabel = document.getElementById("loginBtnLabel");
+
+        loginForm.addEventListener("submit", async function (event) {
+          event.preventDefault();
+          clearInvalid(loginForm);
+          loginStatus.classList.add("hidden");
+
+          const username = usernameInput.value.trim();
+          const password = passwordInput.value;
+
+          if (!username || !password) {
+            if (!username) usernameInput.setAttribute("aria-invalid", "true");
+            if (!password) passwordInput.setAttribute("aria-invalid", "true");
+            setStatus(loginStatus, "Enter both email/username and password.", "status-inline--error");
+            return;
+          }
+
+          setBusy(loginSubmitBtn, loginBtnLabel, true, "Sign In", "Signing in...");
+
+          try {
+            const res = await fetch("/api/auth/login", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", Accept: "application/json" },
+              body: JSON.stringify({ username: username, password: password }),
+            });
+
+            if (res.status === 401 || res.status === 403) {
+              const err = await res.json().catch(function () { return {}; });
+              setStatus(loginStatus, err.detail || "Invalid credentials.", "status-inline--error");
+              return;
+            }
+
+            const ct = res.headers.get("content-type") || "";
+            if (!res.ok || !ct.includes("application/json")) {
+              setStatus(loginStatus, "Authentication API unreachable. Use the demo workspace link below.", "status-inline--teal");
+              return;
+            }
+
+            const data = await res.json();
+            const token = data.access_token || data.token;
+            if (!token) {
+              setStatus(loginStatus, "Server response did not include an access token.", "status-inline--error");
+              return;
+            }
+
+            localStorage.setItem("ujuzify_token", token);
+            localStorage.removeItem("ujuzify_demo_mode");
+            window.location.href = "/";
+          } catch (_err) {
+            setStatus(loginStatus, "Authentication API unreachable. Use the demo workspace link below.", "status-inline--teal");
+          } finally {
+            setBusy(loginSubmitBtn, loginBtnLabel, false, "Sign In", "Signing in...");
+          }
+        });
+
+        /* ---------- Create Account Controller ---------- */
+        const signupForm = document.getElementById("signupForm");
+        const signupName = document.getElementById("signupName");
+        const signupOrg = document.getElementById("signupOrg");
+        const signupEmail = document.getElementById("signupEmail");
+        const signupPassword = document.getElementById("signupPassword");
+        const signupConfirm = document.getElementById("signupConfirm");
+        const signupStatus = document.getElementById("signupStatus");
+        const signupSubmitBtn = document.getElementById("signupSubmitBtn");
+        const signupBtnLabel = document.getElementById("signupBtnLabel");
+
+        signupForm.addEventListener("submit", async function (event) {
+          event.preventDefault();
+          clearInvalid(signupForm);
+          signupStatus.classList.add("hidden");
+
+          const fullName = signupName.value.trim();
+          const organization = signupOrg.value.trim();
+          const email = signupEmail.value.trim();
+          const password = signupPassword.value;
+          const confirm = signupConfirm.value;
+
+          if (!fullName || !organization || !email || !password || !confirm) {
+            if (!fullName) signupName.setAttribute("aria-invalid", "true");
+            if (!organization) signupOrg.setAttribute("aria-invalid", "true");
+            if (!email) signupEmail.setAttribute("aria-invalid", "true");
+            if (!password) signupPassword.setAttribute("aria-invalid", "true");
+            if (!confirm) signupConfirm.setAttribute("aria-invalid", "true");
+            setStatus(signupStatus, "Complete all required fields.", "status-inline--error");
+            return;
+          }
+
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            signupEmail.setAttribute("aria-invalid", "true");
+            setStatus(signupStatus, "Enter a valid work email address.", "status-inline--error");
+            return;
+          }
+
+          if (password.length < 8) {
+            signupPassword.setAttribute("aria-invalid", "true");
+            setStatus(signupStatus, "Password must be at least 8 characters.", "status-inline--error");
+            return;
+          }
+
+          if (password !== confirm) {
+            signupConfirm.setAttribute("aria-invalid", "true");
+            setStatus(signupStatus, "Passwords do not match.", "status-inline--error");
+            return;
+          }
+
+          setBusy(signupSubmitBtn, signupBtnLabel, true, "Create Account", "Creating account...");
+
+          try {
+            const res = await fetch("/api/auth/register", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", Accept: "application/json" },
+              body: JSON.stringify({
+                full_name: fullName,
+                organization: organization,
+                email: email,
+                password: password,
+              }),
+            });
+
+            if (res.status === 400 || res.status === 409 || res.status === 422) {
+              const err = await res.json().catch(function () { return {}; });
+              setStatus(signupStatus, err.detail || "Unable to create account with those details.", "status-inline--error");
+              return;
+            }
+
+            const ct = res.headers.get("content-type") || "";
+            if (!res.ok || !ct.includes("application/json")) {
+              setStatus(signupStatus, "Registration API unreachable. Use the demo workspace link below.", "status-inline--teal");
+              return;
+            }
+
+            const data = await res.json();
+            const token = data.access_token || data.token;
+            if (token) {
+              localStorage.setItem("ujuzify_token", token);
+              localStorage.removeItem("ujuzify_demo_mode");
+              window.location.href = "/";
+              return;
+            }
+
+            usernameInput.value = email;
+            setMode("signin", false);
+            setStatus(loginStatus, "Account created. Sign in with your new credentials.", "status-inline--teal");
+          } catch (_err) {
+            setStatus(signupStatus, "Registration API unreachable. Use the demo workspace link below.", "status-inline--teal");
+          } finally {
+            setBusy(signupSubmitBtn, signupBtnLabel, false, "Create Account", "Creating account...");
+          }
+        });
+
+        /* ---------- Alive Illustration Cursor Parallax ---------- */
+        if (
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          window.matchMedia("(hover: hover) and (pointer: fine)").matches
+        ) {
+          const authImgs = document.querySelectorAll(".auth-illustration");
+          if (authImgs.length) {
+            let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+
+            function tickAuth() {
+              cx += (tx - cx) * 0.08;
+              cy += (ty - cy) * 0.08;
+              const moveX = (cx * 10).toFixed(2) + "px";
+              const moveY = (cy * 7).toFixed(2) + "px";
+              const rotX = (-cy * 3).toFixed(2) + "deg";
+              const rotY = (cx * 3.5).toFixed(2) + "deg";
+              authImgs.forEach(function (img) {
+                img.style.setProperty("--tx", moveX);
+                img.style.setProperty("--ty", moveY);
+                img.style.setProperty("--rx", rotX);
+                img.style.setProperty("--ry", rotY);
+              });
+              if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) {
+                raf = requestAnimationFrame(tickAuth);
+              } else {
+                raf = 0;
+              }
+            }
+
+            function kickAuth() {
+              if (!raf) raf = requestAnimationFrame(tickAuth);
+            }
+
+            window.addEventListener("pointermove", function (e) {
+              if (document.documentElement.dataset.motion === "reduced") return;
+              tx = (e.clientX / window.innerWidth - 0.5) * 2;
+              ty = (e.clientY / window.innerHeight - 0.5) * 2;
+              kickAuth();
+            }, { passive: true });
+
+            document.addEventListener("mouseleave", function () {
+              tx = 0;
+              ty = 0;
+              kickAuth();
+            });
+
+            document.addEventListener("ujuzify:prefs-changed", function (e) {
+              if (e.detail && e.detail.motion === "reduced") {
+                tx = 0;
+                ty = 0;
+                cx = 0;
+                cy = 0;
+                if (raf) {
+                  cancelAnimationFrame(raf);
+                  raf = 0;
+                }
+                authImgs.forEach(function (img) {
+                  img.style.removeProperty("--tx");
+                  img.style.removeProperty("--ty");
+                  img.style.removeProperty("--rx");
+                  img.style.removeProperty("--ry");
+                });
+              }
+            });
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

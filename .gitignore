@@ -1,0 +1,27 @@
+# Environment & Secrets
+.env
+*.local
+
+# Python & Virtual Environments
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Database & Raw Scrape Caches
+pgdata/
+data/raw/brightermonday/*.html
+data/raw/brightermonday/*.json
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.zip
+

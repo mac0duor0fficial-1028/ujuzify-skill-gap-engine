@@ -1,0 +1,62 @@
+[
+  {
+    "job_id": "BM-KE-001",
+    "career_track": "Software Engineering",
+    "text": "Junior Backend Software Developer in Nairobi. Requirements: BSc Computer Science or IT, strong Python, FastAPI or Django REST Framework, PostgreSQL, Docker containerization, Git version control, and M-Pesa Daraja API STK Push integration.",
+    "gold_skills": ["python", "fastapi", "django", "postgresql", "docker", "git", "mpesa_daraja"]
+  },
+  {
+    "job_id": "BM-KE-002",
+    "career_track": "Software Engineering",
+    "text": "Full Stack Web Engineer. Build responsive ReactJS interfaces connected to RESTful APIs backed by MySQL and Linux servers. Experience with KRA eTIMS invoicing integration and Git workflows is required.",
+    "gold_skills": ["react", "rest_api", "mysql", "linux", "etims", "git"]
+  },
+  {
+    "job_id": "BM-KE-003",
+    "career_track": "Data Science & Analytics",
+    "text": "Graduate Data Analyst. Analyze customer transaction pipelines using SQL, Python, Pandas, and PostgreSQL. Design executive dashboards in Power BI.",
+    "gold_skills": ["sql", "python", "pandas", "postgresql", "power_bi"]
+  },
+  {
+    "job_id": "BM-KE-004",
+    "career_track": "Data Science & Analytics",
+    "text": "Junior Machine Learning & NLP Engineer. Develop text classification and predictive models in Python using scikit-learn, Natural Language Processing pipelines, SQL databases, and Docker deployment.",
+    "gold_skills": ["python", "machine_learning", "sql", "docker"]
+  },
+  {
+    "job_id": "BM-KE-005",
+    "career_track": "Cloud & DevOps",
+    "text": "Cloud & Infrastructure Trainee. Maintain Ubuntu Linux cloud instances on AWS EC2 and S3, automate Docker Compose deployments, write Python shell scripts, and manage Git repositories.",
+    "gold_skills": ["linux", "aws", "docker", "python", "git"]
+  },
+  {
+    "job_id": "BM-KE-006",
+    "career_track": "Cybersecurity & Networking",
+    "text": "Junior Information Security Analyst. Conduct penetration testing, network security monitoring on Linux environments, vulnerability assessments, and Python security automation.",
+    "gold_skills": ["cybersecurity", "linux", "python"]
+  },
+  {
+    "job_id": "BM-KE-007",
+    "career_track": "UI/UX & Product Design",
+    "text": "Graduate UI/UX Product Designer. Create interactive wireframing prototypes in Figma and collaborate with frontend JavaScript and ReactJS developers.",
+    "gold_skills": ["figma", "javascript", "react"]
+  },
+  {
+    "job_id": "BM-KE-008",
+    "career_track": "Software Engineering",
+    "text": "FinTech Integration Developer. Implement mobile money Daraja API webhooks, Python microservices, Postgres storage, REST APIs, and Docker containers.",
+    "gold_skills": ["mpesa_daraja", "python", "postgresql", "rest_api", "docker"]
+  },
+  {
+    "job_id": "BM-KE-009",
+    "career_track": "Data Science & Analytics",
+    "text": "Business Intelligence Intern. Write T-SQL and PostgreSQL queries, clean data with Pandas, and publish Power BI reports for Nairobi operations.",
+    "gold_skills": ["sql", "postgresql", "pandas", "power_bi"]
+  },
+  {
+    "job_id": "BM-KE-010",
+    "career_track": "Software Engineering",
+    "text": "Entry-Level Software Engineer. Build scalable Django and React applications on AWS with PostgreSQL, GitHub CI/CD, and automated testing.",
+    "gold_skills": ["django", "react", "aws", "postgresql", "git"]
+  }
+]

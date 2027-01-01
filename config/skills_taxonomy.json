@@ -1,0 +1,22 @@
+[
+  {"canonical_name": "python", "category": "Language", "aliases": ["python3", "python 3"]},
+  {"canonical_name": "javascript", "category": "Language", "aliases": ["js", "ecmascript", "es6"]},
+  {"canonical_name": "sql", "category": "Database", "aliases": ["t-sql", "pl/sql", "structured query language"]},
+  {"canonical_name": "postgresql", "category": "Database", "aliases": ["postgres", "psql", "pg"]},
+  {"canonical_name": "mysql", "category": "Database", "aliases": ["mariadb"]},
+  {"canonical_name": "react", "category": "Framework", "aliases": ["reactjs", "react.js"]},
+  {"canonical_name": "django", "category": "Framework", "aliases": ["django rest framework", "drf"]},
+  {"canonical_name": "fastapi", "category": "Framework", "aliases": ["fast api"]},
+  {"canonical_name": "docker", "category": "Cloud & DevOps", "aliases": ["docker compose", "containerization", "containers"]},
+  {"canonical_name": "aws", "category": "Cloud & DevOps", "aliases": ["amazon web services", "ec2", "s3"]},
+  {"canonical_name": "linux", "category": "Systems", "aliases": ["ubuntu", "bash", "shell scripting"]},
+  {"canonical_name": "git", "category": "DevOps", "aliases": ["github", "gitlab", "version control"]},
+  {"canonical_name": "pandas", "category": "Data Science", "aliases": ["numpy", "data wrangling"]},
+  {"canonical_name": "power_bi", "category": "Data Science", "aliases": ["power bi", "powerbi"]},
+  {"canonical_name": "machine_learning", "category": "AI & NLP", "aliases": ["ml", "scikit-learn", "nlp", "natural language processing"]},
+  {"canonical_name": "mpesa_daraja", "category": "Kenyan FinTech", "aliases": ["m-pesa", "mpesa", "daraja api", "m-pesa daraja", "stk push"]},
+  {"canonical_name": "etims", "category": "Kenyan Enterprise", "aliases": ["kra etims", "electronic tax invoice management system"]},
+  {"canonical_name": "rest_api", "category": "Architecture", "aliases": ["restful", "rest apis", "json api"]},
+  {"canonical_name": "cybersecurity", "category": "Security", "aliases": ["network security", "penetration testing", "infosec"]},
+  {"canonical_name": "figma", "category": "UI/UX", "aliases": ["ui/ux", "wireframing", "prototyping"]}
+]

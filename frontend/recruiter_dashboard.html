@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-font="sans" data-size="standard">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Graduate Self-Check — Ujuzify</title>
+    <meta
+      name="description"
+      content="Match a computing CV against Kenya's Software & Data recruitment market, rank career tracks, and identify prioritized skill gaps."
+    />
+    <script>
+      (function () {
+        try {
+          var p = JSON.parse(localStorage.getItem("ujuzify_prefs") || "{}");
+          var r = document.documentElement;
+          var themePref = p.theme === "dark" || p.theme === "light" || p.theme === "system" ? p.theme : "light";
+          var resolved = themePref === "system"
+            ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+            : themePref;
+          r.dataset.themePref = themePref;
+          r.dataset.theme = resolved;
+          if (p.font === "sans" || p.font === "mono" || p.font === "serif") r.dataset.font = p.font;
+          if (p.size === "compact" || p.size === "standard" || p.size === "comfortable") r.dataset.size = p.size;
+          if (p.motion === "reduced") r.dataset.motion = "reduced";
+          if (p.grid === "off") r.dataset.grid = "off";
+          if (p.contrast === "high") r.dataset.contrast = "high";
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+  <body>
+    <header class="top-strip">
+      <div class="top-strip-inner">
+        <a href="/" class="nav-link nav-link--back">&#8592; Back to Recruiter Workspace</a>
+
+        <nav class="top-nav-center" aria-label="Candidate Self-Check Navigation">
+          <span class="nav-link is-active" aria-current="page">Graduate Self-Check</span>
+        </nav>
+
+        <div class="top-nav-right">
+          <div class="settings-anchor">
+            <button
+              type="button"
+              id="settingsToggleBtn"
+              class="icon-btn"
+              aria-label="Open settings"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-controls="appearancePopover"
+            >
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div id="workspace" class="container workspace is-landing">
+        <!-- Minimalist Balanced Landing Header -->
+        <section class="landing-hero" aria-labelledby="heroTitle">
+          <div class="hero-logo-wrap">
+            <div class="logo-lockup" role="img" aria-label="Ujuzify logo">
+              <svg
+                class="logo-emblem-svg"
+                viewBox="0 0 116 96"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  class="brand-emblem-main"
+                  d="M12 27L34 40V64C34 73.5 40.5 77 48.5 72.5L69 60.5V82.5C54.5 91 36 93 24 85C16 79.5 12 70.5 12 58.5V27Z"
+                />
+                <path d="M42 42L69 26.5V51.5L42 67V42Z" fill="#78BCC4" />
+                <path d="M76 22.5L103 7V31L76 46.5V22.5Z" fill="#F7444E" />
+                <path
+                  class="brand-emblem-main"
+                  d="M76 54L103 38.5V62.5C103 73.5 93 82.5 76 88.5V54Z"
+                />
+              </svg>
+              <span class="logo-wordmark" aria-hidden="true">Ujuz<span class="logo-i">ı<span class="logo-i-dot"></span></span>fy</span>
+            </div>
+          </div>
+          <h1 id="heroTitle" class="hero-title">Career Path &amp; Skill-Gap Diagnostics</h1>
+          <p class="hero-sub">
+            Benchmark a computing CV against Kenya's Software &amp; Data recruitment market.
+          </p>
+        </section>
+
+        <!-- Theme-Aware Teamwork Illustration (Right column on desktop landing, centered on mobile, hidden on results) -->
+        <figure class="hero-illustration-wrap">
+          <img
+            src="/static/assets/image_b707acb4_b3f59eb4.jpg"
+            alt="Illustration of computing graduates fitting career puzzle pieces together"
+            class="hero-illustration hero-illustration--light"
+            referrerpolicy="no-referrer"
+          />
+          <img
+            src="/static/assets/image_70ffab8c_3a671904.jpg"
+            alt="Illustration of computing graduates fitting career puzzle pieces together"
+            class="hero-illustration hero-illustration--dark"
+            referrerpolicy="no-referrer"
+          />
+        </figure>
+
+        <!-- Compact Results View Header (Shown when diagnostics are loaded) -->
+        <section class="page-bar">
+          <h1 class="page-title">Career Path &amp; Skill-Gap Diagnostics</h1>
+          <span class="page-meta">Benchmarked against Local ICT Requisitions</span>
+        </section>
+
+        <!-- Shared Diagnostic Toolbar (Balanced centered panel on landing, compact horizontal bar on results) -->
+        <section class="toolbar-band" aria-label="CV Upload and Analysis Controls">
+          <div class="upload-panel-head">
+            <h2 class="upload-panel-title">Upload your CV</h2>
+            <p class="upload-panel-sub">PDF or DOCX, up to 5 MB</p>
+          </div>
+
+          <form id="analyzeForm" class="toolbar-form" novalidate>
+            <div id="cvDropzone" class="file-drop" role="button" tabindex="0" aria-label="Drop or browse CV file">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <input
+                id="cvFileInput"
+                type="file"
+                name="file"
+                accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                aria-label="Upload PDF or DOCX CV file"
+              />
+              <span id="dropzoneName" class="file-drop-name">Drop CV or tap to browse</span>
+              <span id="dropzoneLimit" class="file-drop-limit">max 5MB</span>
+            </div>
+
+            <div class="exp-field-wrap">
+              <label for="experienceLevel" class="field-label exp-label">Experience level</label>
+              <select id="experienceLevel" name="experience_level" class="select-control">
+                <option value="">All Levels</option>
+                <option value="Internship &amp; Graduate">Internship &amp; Graduate</option>
+                <option value="Entry level">Entry level</option>
+                <option value="Mid level">Mid level</option>
+              </select>
+            </div>
+
+            <button type="submit" id="analyzeBtn" class="btn btn-primary">
+              <span id="analyzeBtnLabel">Analyze CV</span>
+            </button>
+
+            <button type="button" id="loadSampleBtn" class="btn btn-outline">
+              Load sample report
+            </button>
+          </form>
+
+          <p class="privacy-caption">
+            <span>Names, emails, phone &amp; ID numbers are redacted before scoring.</span>
+            <button type="button" id="clearReportBtn" class="clear-link hidden">Clear results</button>
+          </p>
+
+          <div id="statusLine" class="status-inline hidden" role="status" aria-live="polite"></div>
+        </section>
+
+        <!-- Minimal Capability Strip (Landing State Only) -->
+        <p id="idleState" class="landing-capabilities" aria-label="Diagnostic Capabilities">
+          <span>Career track match</span>
+          <span class="landing-cap-sep" aria-hidden="true">·</span>
+          <span>Skill-gap demand</span>
+          <span class="landing-cap-sep" aria-hidden="true">·</span>
+          <span>Matched local roles</span>
+        </p>
+
+        <!-- Diagnostic Results Workspace -->
+        <div id="resultsSection" class="results-dashboard hidden" aria-live="polite">
+          <!-- Hero Overview Card: Score Ring + Fit Verdict + Quick KPIs -->
+          <section class="diag-hero-card dash-reveal" aria-label="Profile Summary">
+            <div class="score-ring-wrap" aria-hidden="true">
+              <svg class="score-ring-svg" viewBox="0 0 96 96" width="96" height="96">
+                <circle class="score-ring-track" cx="48" cy="48" r="40" />
+                <circle id="scoreRingFill" class="score-ring-fill" cx="48" cy="48" r="40" />
+              </svg>
+              <div class="score-ring-center">
+                <span id="scoreRingValue" class="score-ring-val">0%</span>
+                <span class="score-ring-sub">match</span>
+              </div>
+            </div>
+
+            <div class="diag-hero-main">
+              <div class="summary-lead">
+                <span id="fitPill" class="fit-pill fit-pill--near">Near-Fit</span>
+                <span id="topScoreText" class="summary-score">0% top match</span>
+                <span class="summary-sep" aria-hidden="true">·</span>
+                <span id="expMetaText" class="summary-meta">All Levels</span>
+              </div>
+              <p class="diag-skills-label">Detected canonical skills <span id="skillCountMeta" class="summary-meta tabular">(0)</span></p>
+              <div id="extractedSkillsList" class="tag-list" aria-label="Extracted skills"></div>
+            </div>
+
+            <div class="diag-hero-stats" aria-label="Diagnostic Totals">
+              <div class="mini-kpi">
+                <span id="kpiSkillCount" class="mini-kpi-val">0</span>
+                <span class="mini-kpi-label">Skills Found</span>
+              </div>
+              <div class="mini-kpi">
+                <span id="kpiCriticalCount" class="mini-kpi-val mini-kpi-val--coral">0</span>
+                <span class="mini-kpi-label">Critical Gaps</span>
+              </div>
+              <div class="mini-kpi">
+                <span id="kpiRolesCount" class="mini-kpi-val mini-kpi-val--teal">0</span>
+                <span class="mini-kpi-label">Matched Roles</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Top 3 Career Tracks -->
+          <section class="tracks-section dash-reveal dash-reveal--2" aria-label="Top 3 Career Tracks">
+            <div class="section-subhead">
+              <h2 class="section-kicker">Top 3 Career Track Matches</h2>
+              <span class="section-hint">Select a track to filter roles below</span>
+            </div>
+            <div id="tracksGrid" class="tracks-grid"></div>
+          </section>
+
+          <!-- 2-Column Analytical Card Grid -->
+          <section class="dash-grid-grad dash-reveal dash-reveal--3" aria-label="Skill Gaps and Matched Roles">
+            <article class="dash-card">
+              <div class="dash-card-head">
+                <div>
+                  <h2 class="col-title">Prioritized Skill Gaps</h2>
+                  <p class="col-sub">Ranked by Kenyan Software &amp; Data employer demand</p>
+                </div>
+                <span id="gapsCountMeta" class="card-meta tabular">0 gaps</span>
+              </div>
+              <div id="skillGapsList" class="gap-list" role="list"></div>
+            </article>
+
+            <article class="dash-card">
+              <div class="dash-card-head">
+                <div>
+                  <h2 class="col-title">Matched Local Roles</h2>
+                  <p id="rolesSubtitle" class="col-sub">Sorted by canonical skill overlap</p>
+                </div>
+                <div class="card-controls">
+                  <button type="button" id="clearTrackBtn" class="clear-chip hidden">All tracks &times;</button>
+                  <label for="workTypeFilter" class="sr-only">Filter roles by work type</label>
+                  <select id="workTypeFilter" class="select-control role-filter">
+                    <option value="">All Work Types</option>
+                    <option value="Hybrid">Hybrid</option>
+                    <option value="Remote">Remote</option>
+                    <option value="Full Time">Full Time</option>
+                  </select>
+                </div>
+              </div>
+              <div id="matchedRolesList" class="roles-list"></div>
+            </article>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <div id="settingsBackdrop" class="settings-backdrop hidden" aria-hidden="true"></div>
+    <div id="appearancePopover" class="settings-popover hidden" role="dialog" aria-modal="true" aria-labelledby="settingsDialogTitle">
+      <div class="popover-head">
+        <div class="popover-head-text">
+          <span id="settingsDialogTitle" class="popover-title">Settings</span>
+          <span class="popover-subtitle">Appearance &amp; reading preferences</span>
+        </div>
+        <button type="button" id="settingsCloseBtn" class="popover-close" aria-label="Close settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="popover-body">
+        <div class="popover-section">
+          <span class="popover-section-label">Appearance</span>
+
+          <div class="pref-group">
+            <span class="pref-label">Color Theme</span>
+            <div class="pref-options pref-options--3" role="group" aria-label="Color Theme">
+              <button type="button" class="pref-btn" data-pref-key="theme" data-pref-value="system">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+                <span>System</span>
+              </button>
+              <button type="button" class="pref-btn" data-pref-key="theme" data-pref-value="light">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <line x1="12" y1="2" x2="12" y2="5" />
+                  <line x1="12" y1="19" x2="12" y2="22" />
+                  <line x1="4.93" y1="4.93" x2="7.05" y2="7.05" />
+                  <line x1="16.95" y1="16.95" x2="19.07" y2="19.07" />
+                  <line x1="2" y1="12" x2="5" y2="12" />
+                  <line x1="19" y1="12" x2="22" y2="12" />
+                  <line x1="4.93" y1="19.07" x2="7.05" y2="16.95" />
+                  <line x1="16.95" y1="7.05" x2="19.07" y2="4.93" />
+                </svg>
+                <span>Light</span>
+              </button>
+              <button type="button" class="pref-btn" data-pref-key="theme" data-pref-value="dark">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+                <span>Dark</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pref-group">
+            <span class="pref-label">Typography</span>
+            <div class="pref-options pref-options--3" role="group" aria-label="Typography Style">
+              <button type="button" class="pref-btn" data-pref-key="font" data-pref-value="sans">
+                <span class="pref-specimen pref-specimen--sans" aria-hidden="true">Aa</span>
+                <span>Sans</span>
+              </button>
+              <button type="button" class="pref-btn" data-pref-key="font" data-pref-value="mono">
+                <span class="pref-specimen pref-specimen--mono" aria-hidden="true">Aa</span>
+                <span>Mono</span>
+              </button>
+              <button type="button" class="pref-btn" data-pref-key="font" data-pref-value="serif">
+                <span class="pref-specimen pref-specimen--serif" aria-hidden="true">Aa</span>
+                <span>Serif</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pref-group">
+            <span class="pref-label">Text Size</span>
+            <div class="pref-options pref-options--3" role="group" aria-label="Text Size">
+              <button type="button" class="pref-btn" data-pref-key="size" data-pref-value="compact">
+                <span>Compact</span>
+                <span class="pref-btn-hint">14px</span>
+              </button>
+              <button type="button" class="pref-btn" data-pref-key="size" data-pref-value="standard">
+                <span>Standard</span>
+                <span class="pref-btn-hint">15.5px</span>
+              </button>
+              <button type="button" class="pref-btn" data-pref-key="size" data-pref-value="comfortable">
+                <span>Large</span>
+                <span class="pref-btn-hint">17px</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="popover-section">
+          <span class="popover-section-label">Display &amp; Accessibility</span>
+          <div class="pref-switch-list">
+            <button
+              type="button"
+              class="pref-switch-row"
+              role="switch"
+              aria-checked="true"
+              data-pref-switch="motion"
+              data-on-value="on"
+              data-off-value="reduced"
+            >
+              <span class="pref-switch-copy">
+                <span class="pref-switch-title">Motion &amp; parallax</span>
+                <span class="pref-switch-desc">Gentle illustration float and pointer tilt</span>
+              </span>
+              <span class="pref-switch-track" aria-hidden="true">
+                <span class="pref-switch-thumb"></span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="pref-switch-row"
+              role="switch"
+              aria-checked="true"
+              data-pref-switch="grid"
+              data-on-value="on"
+              data-off-value="off"
+            >
+              <span class="pref-switch-copy">
+                <span class="pref-switch-title">Background texture</span>
+                <span class="pref-switch-desc">Architectural mosaic grid on entry pages</span>
+              </span>
+              <span class="pref-switch-track" aria-hidden="true">
+                <span class="pref-switch-thumb"></span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="pref-switch-row"
+              role="switch"
+              aria-checked="false"
+              data-pref-switch="contrast"
+              data-on-value="high"
+              data-off-value="standard"
+            >
+              <span class="pref-switch-copy">
+                <span class="pref-switch-title">High contrast</span>
+                <span class="pref-switch-desc">Sharper borders and darker muted labels</span>
+              </span>
+              <span class="pref-switch-track" aria-hidden="true">
+                <span class="pref-switch-thumb"></span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="popover-foot">
+        <span class="popover-foot-note">Saved on this device</span>
+        <button type="button" id="resetPrefsBtn" class="popover-reset">Reset defaults</button>
+      </div>
+    </div>
+
+    <script src="/static/js/settings.js"></script>
+    <script src="/static/js/graduate_app.js"></script>
+  </body>
+</html>
